@@ -1,24 +1,25 @@
 
+"""
+    1.Calculate the time derivative of a spacecraft attitude quaternion.
+
+    Parameters:
+        quaternion : array, shape (4,)
+            Spacecraft attitude quaternion [q0, q1, q2, q3],
+            using scalar-first convention.
+        angular_velocity : array, shape (3,)
+            Body angular velocity [wx, wy, wz] in rad/s.
+
+    Returns: Quaternion time derivative.
+
+
+2. Normalize a quaternion so its magnitude equals one so it represents a valid rotation.
+"""
+
+
 import numpy as np
 
 
 def quaternion_derivative(quaternion, angular_velocity):
-    """
-    Calculate the time derivative of a spacecraft attitude quaternion.
-
-    Parameters
-    ----------
-    quaternion : array, shape (4,)
-        Spacecraft attitude quaternion [q0, q1, q2, q3],
-        using scalar-first convention.
-    angular_velocity : array, shape (3,)
-        Body angular velocity [wx, wy, wz] in rad/s.
-
-    Returns
-    -------
-    array, shape (4,)
-        Quaternion time derivative.
-    """
     q0, q1, q2, q3 = quaternion
     wx, wy, wz = angular_velocity
 
@@ -33,9 +34,6 @@ def quaternion_derivative(quaternion, angular_velocity):
 
 
 def normalize_quaternion(quaternion):
-    """
-    Normalize a quaternion so its magnitude equals one.
-    """
     magnitude = np.linalg.norm(quaternion)
 
     if magnitude == 0:
