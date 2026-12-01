@@ -23,8 +23,7 @@ def simulate_rotation(
         Body angular velocity: [wx, wy, wz]
         Wheel speeds: [wx_wheel, wy_wheel, wz_wheel]
 
-    Motor torques are positive when accelerating the wheels
-    in their respective positive body-axis directions.
+    Motor torques are positive when accelerating the wheels in their respective positive body-axis directions.
     """
 
     motor_torque = np.asarray(motor_torque, dtype=float)
@@ -57,15 +56,15 @@ def simulate_rotation(
             quaternion, angular_velocity
         )
 
-        # Wheel momentum is measured relative to the spacecraft body.
+        # Wheel momentum is measured relative to the spacecraft body frame
         wheel_momentum = wheel_inertia * wheel_speeds
 
-        # Total body-frame angular momentum includes wheel momentum.
+        # Total body-frame angular momentum includes wheel momentum
         total_momentum = (
             inertia @ angular_velocity + wheel_momentum
         )
 
-        # Motor torques act oppositely on the spacecraft body.
+        # Motor torques act oppositely on the spacecraft body
         body_torque = -motor_torque
 
         omega_dot = np.linalg.solve(
