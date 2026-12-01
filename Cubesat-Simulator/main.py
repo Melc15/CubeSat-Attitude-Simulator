@@ -29,7 +29,7 @@ def main():
         f"{np.linalg.norm(quaternions[-1]):.6f}"
     )
 
-    # Create the three telemetry graphs.
+    # Create the three telemetry plots
     fig, axes = plt.subplots(3, 1, figsize=(10, 10))
     fig.suptitle("CubeSat Live Telemetry", fontsize=15)
 
