@@ -5,7 +5,7 @@ from matplotlib.animation import FuncAnimation
 
 
 def quaternion_to_rotation_matrix(q):
-    """Convert scalar-first quaternion [q0, q1, q2, q3] to a rotation matrix."""
+    #Convert scalar-first quaternion [q0, q1, q2, q3] to a rotation matrix
     q0, q1, q2, q3 = q / np.linalg.norm(q)
 
     return np.array([
@@ -19,11 +19,11 @@ def quaternion_to_rotation_matrix(q):
 
 
 def animate_cubesat(time, quaternions):
-    """Animate a simple 3D CubeSat body using simulated attitude data."""
+    #Create a simple 3D CubeSat animation using simulated attitude data
     fig = plt.figure(figsize=(9, 8))
     ax = fig.add_subplot(111, projection="3d")
 
-    # CubeSat dimensions in arbitrary visualization units.
+    # CubeSat dimensions in arbitrary visualization units
     half = 0.5
     vertices = np.array([
         [-half, -half, -half],
@@ -42,7 +42,7 @@ def animate_cubesat(time, quaternions):
         [1, 2, 6, 5], [0, 3, 7, 4]
     ]
 
-    # Local coordinate axes, shown as arrows on the CubeSat.
+    # Local coordinate axes, shown as arrows on the CubeSat
     body_axes = np.eye(3) * 0.9
 
     def update(frame):
